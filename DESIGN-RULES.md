@@ -37,3 +37,8 @@ Six client photos (from their Instagram/Google): BMW X3 on lift, Mercedes-AMG S-
 
 ## Hero video
 images/hero.* and images/video/hero-mobile.* are the same sample clips as the Nikta preview (wheel and brake close-ups), marked "Sample video". Posters are frames from those clips. Swap for the shop's own footage when available, keeping each file under 2MB.
+
+## Mobile polish (2026-12-02)
+- Hero paragraph kept to one short line after the exact phrase. On phones the eyebrow is hidden, the H1 is smaller, the scrim is light at the top so the footage shows, and the trust bubbles are one swipeable row.
+- The sticky mobile Call / Quote bar is hidden over the hero and slides up once the hero's CTA pair is scrolled past (main.js toggles .is-shown).
+- Stats band uses numbers only (4.9, 64+, 11, 6). No word reels: "Mon to Sat" got clipped on phones.

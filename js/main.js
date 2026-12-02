@@ -34,6 +34,19 @@
     if (mq.matches) setMenu(false);
   });
 
+  // Mobile action bar: hidden over the hero, slides up once the hero's own CTAs are scrolled past.
+  var bar = document.querySelector('.action-bar');
+  var heroCtas = document.querySelector('.hero .cta-pair');
+  if (bar) {
+    var updateBar = function () {
+      var limit = heroCtas ? heroCtas.getBoundingClientRect().bottom + window.scrollY : window.innerHeight * 0.6;
+      bar.classList.toggle('is-shown', window.scrollY > limit - 40);
+    };
+    window.addEventListener('scroll', updateBar, { passive: true });
+    window.addEventListener('resize', updateBar);
+    updateBar();
+  }
+
   // Scroll reveal. Only elements below the fold get hidden, so first paint never flashes.
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Wrap a heading's words into one span per rendered line, rise them in turn, then put the

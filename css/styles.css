@@ -382,6 +382,29 @@ mark.confirm {
 .chip-note { font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); max-width: 44ch; }
 .hero-foot .hero :focus-visible { outline-color: #fff; }
 
+/* Phones: keep the hero light so the footage shows. Shorter type block, lighter scrim at the top,
+   and the trust bubbles in one swipeable row instead of a tall stack. */
+@media (max-width: 767px) {
+  .hero-scrim {
+    background:
+      linear-gradient(0deg, rgba(10, 12, 15, 0.9) 0%, rgba(10, 12, 15, 0.55) 45%, rgba(10, 12, 15, 0.15) 100%);
+  }
+  .hero .eyebrow { display: none; }
+  .hero h1 { font-size: clamp(1.875rem, 1rem + 4.4vw, 2.5rem); }
+  .hero-copy { margin-top: var(--s2); }
+  .hero-lead { font-size: 1.0625rem; }
+  .hero-trust { margin-top: var(--s4); padding-inline: 0; }
+  .hero-foot { padding-top: var(--s3); border-top: 0; }
+  .chips {
+    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips li { flex: 0 0 auto; scroll-snap-align: start; }
+  .chip { min-height: 56px; padding: 10px 16px 10px 14px; }
+  .chip-text strong { font-size: 1.0625rem; }
+}
+
 @media (min-width: 1024px) {
   .hero { padding-block: var(--s8) var(--s6); }
   .hero h1 { max-width: none; }
@@ -666,6 +689,13 @@ mark.confirm {
   box-shadow: 0 -6px 18px rgba(21, 24, 28, 0.08);
 }
 .action-bar .btn { min-height: 52px; padding-inline: 10px; }
+/* Hidden over the hero (it has its own CTAs); slides up once the visitor scrolls past it. main.js adds .is-shown. */
+.action-bar {
+  transform: translateY(110%); visibility: hidden;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .35s;
+}
+.action-bar.is-shown { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .action-bar, .action-bar.is-shown { transition: none; } }
 @media (min-width: 1024px) { .action-bar { display: none; } }
 
 /* Headings rise line by line. main.js wraps each line only for the animation, then restores the text. */
