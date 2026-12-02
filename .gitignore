@@ -1,0 +1,8 @@
+# Original uploads: unblurred licence plates. Keep local, never publish.
+images/src/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
